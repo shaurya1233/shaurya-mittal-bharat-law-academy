@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Law Academy - Premium Interactive Legal Education Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --saffron: #FF9933;
+            --white: #FFFFFF;
+            --green: #138808;
+            --ashoka-blue: #000080;
+            --navy-deep: #050C1A;
+            --navy-card: #0D1627;
+            --gold-accent: #D4AF37;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--navy-deep);
+            color: #E2E8F0;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .serif-title {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Glassmorphism Classes */
+        .glass-header {
+            background: rgba(13, 22, 39, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .glass-card {
+            background: rgba(13, 22, 39, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Tricolour Strip Accent */
+        .tricolour-top-bar {
+            height: 4px;
+            background: linear-gradient(to right, var(--saffron) 33%, var(--white) 33%, var(--white) 66%, var(--green) 66%);
+            background-size: 200% 100%;
+            animation: tricolourShift 8s linear infinite;
+        }
+
+        @keyframes tricolourShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* Light Mode Overrides */
+        .light-mode {
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+
+        .light-mode .glass-header {
+            background: rgba(255, 255, 255, 0.85);
+            border-bottom: 1px solid rgba(13, 22, 39, 0.1);
+        }
+
+        .light-mode .glass-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            color: #1E293B;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .light-mode .glass-card:hover {
+            border-color: var(--ashoka-blue);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 80, 0.1);
+        }
+
+        /* Reading Mode Layout */
+        .reading-focus-mode {
+            max-width: 800px !important;
+            margin: 0 auto !important;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--navy-deep);
+        }
+        .light-mode ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.3);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(212, 175, 55, 0.6);
+        }
+
+        /* Print Override */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- Top Animated Tricolour Accent Line -->
+    <div class="tricolour-top-bar w-full fixed top-0 z-50"></div>
+
+    <!-- MAIN GLASS HEADER -->
+    <header class="glass-header w-full sticky top-1 z-40 transition-all duration-300 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            
+            <!-- Logo & Brand Info -->
+            <div class="flex items-center gap-3">
+                <div class="relative w-12 h-12 flex items-center justify-center bg-gradient-to-br from-amber-500 to-yellow-600 rounded-xl shadow-lg border-2 border-white/20">
+                    <span class="serif-title font-extrabold text-white text-lg">⚖️</span>
+                    <div class="absolute -bottom-1 -right-1 w-5 h-5 bg-blue-800 rounded-full border border-white flex items-center justify-center text-[8px] font-bold text-white">IN</div>
+                </div>
+                <div>
+                    <h1 class="serif-title text-base sm:text-lg font-bold tracking-tight text-amber-400 dark:text-amber-400 flex items-center gap-2">
+                        BHARAT LAW ACADEMY
+                    </h1>
+                    <p class="text-[10px] tracking-widest text-slate-400 uppercase">Created & Developed by <span class="font-bold text-slate-200 dark:text-white">SHAURYA MITTAL</span></p>
+                </div>
+            </div>
+
+            <!-- Global Command Search Module -->
+            <div class="hidden md:flex items-center relative max-w-sm w-full">
+                <input type="text" id="global-search-input" placeholder="Search Articles, Sanhitas, Landmark cases..." class="w-full bg-black/40 border border-slate-700 focus:border-amber-500 focus:outline-none rounded-full px-4 py-2 pl-10 text-xs transition duration-200 text-white placeholder-slate-400">
+                <i data-lucide="search" class="absolute left-3 w-4 h-4 text-slate-400"></i>
+                <button onclick="triggerVoiceSearchMock()" title="Voice Command Search" class="absolute right-3 text-slate-400 hover:text-amber-400 transition">
+                    <i data-lucide="mic" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Dynamic Utility Toolbar Controls -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleTheme()" title="Toggle Contrast Scheme" class="p-2.5 rounded-lg bg-slate-800/40 border border-slate-700/50 hover:bg-slate-800 hover:border-amber-500 transition text-slate-300">
+                    <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+                </button>
+                <button onclick="toggleHindiToggle()" title="Toggle Language View" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-800/40 border border-slate-700/50 hover:border-amber-500 transition text-amber-400 flex items-center gap-1.5">
+                    <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+                    <span id="lang-indicator">EN / HI</span>
+                </button>
+                <button onclick="toggleReadingFocus()" title="Focus Reading Mode" class="hidden sm:inline-flex p-2.5 rounded-lg bg-slate-800/40 border border-slate-700/50 hover:bg-slate-800 hover:border-amber-500 transition text-slate-300">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- STICKY COMPACT SUB-NAVIGATION -->
+        <nav class="border-t border-slate-800/50 bg-[#080E1A]/80 overflow-x-auto no-scrollbar scroll-smooth">
+            <div class="max-w-7xl mx-auto px-4 flex items-center space-x-1 py-2 text-xs font-medium whitespace-nowrap">
+                <button onclick="scrollToSection('hero-portal')" class="px-3 py-1.5 rounded-lg hover:bg-slate-800 text-amber-400 transition">Academic Home</button>
+                <button onclick="scrollToSection('constitution-workspace')" class="px-3 py-1.5 rounded-lg hover:bg-slate-800 text-slate-300 transition">Constitution Explorer</button>
+                <button onclick="scrollToSection('sanhita-workspace')" class="px-3 py-1.5 rounded-lg hover:bg-slate-800 text-slate-300 transition">New Sanhitas (BNS/BNSS/BSA)</button>
+                <button onclick="scrollToSection('supreme-court-timeline')" class="px-3 py-1.5 rounded-lg hover:bg-slate-800 text-slate-300 transition">Judiciary & Timeline</button>
+                <button onclick="scrollToSection('citizen-safety-section')" class="px-3 py-1.5 rounded-lg hover:bg-slate-800 text-slate-300 transition">FIR & Civil Guides</button>
+                <button onclick="scrollToSection('academic-exams')" class="px-3 py-1.5 rounded-lg hover:bg-slate-800 text-slate-300 transition">Exam Hub & Practice MCQs</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN RESPONSIVE VIEWPORT CONTAINER -->
+    <main id="primary-content-viewport" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+        <!-- 1. HERO BRANDING & PORTAL LANDING -->
+        <section id="hero-portal" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B1424] via-[#050B15] to-[#0A162B] border border-slate-800 p-8 sm:p-12 shadow-2xl">
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-500/10 via-transparent to-transparent pointer-events-none"></div>
+            
+            <!-- Top Banner Header inside Hero -->
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        LIVE INDEPENDENT LEGAL EDUCATION PLATFORM (2026 EDITION)
+                    </span>
+                    <h2 class="serif-title text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+                        Justice, Knowledge & <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-400 to-emerald-400">The Living Constitution</span>
+                    </h2>
+                    <p class="text-sm text-slate-400 max-w-xl leading-relaxed">
+                        Welcome to India's flagship integrated legal learning ecosystem. Master the Indian Constitution, the updated criminal law reforms (BNS, BNSS, BSA), supreme judicial precedents, and real-time civic rights guides with dynamic interactive tools.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="scrollToSection('constitution-workspace')" class="px-6 py-3 bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-slate-950 font-bold text-xs uppercase tracking-widest rounded-xl shadow-lg transition flex items-center gap-2">
+                            <i data-lucide="book-marked" class="w-4 h-4"></i> Explore Constitution
+                        </button>
+                        <button onclick="scrollToSection('academic-exams')" class="px-6 py-3 bg-slate-900 border border-slate-700 hover:border-amber-500 text-white font-semibold text-xs uppercase tracking-widest rounded-xl transition flex items-center gap-2">
+                            <i data-lucide="award" class="w-4 h-4"></i> Practice Mock Exams
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Side: Fast Stat Matrix & Micro Dashboard -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                    <div class="glass-card p-5 rounded-2xl border border-slate-800">
+                        <span class="text-amber-400 text-2xl font-extrabold serif-title">395+</span>
+                        <h4 class="text-xs font-bold text-slate-200 mt-1">Articles Covered</h4>
+                        <p class="text-[10px] text-slate-400 mt-1">Structured complete Part, Schedule, and Amendment catalogs.</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border border-slate-800">
+                        <span class="text-emerald-400 text-2xl font-extrabold serif-title">BNS 2023</span>
+                        <h4 class="text-xs font-bold text-slate-200 mt-1">Codified Reform</h4>
+                        <p class="text-[10px] text-slate-400 mt-1">Full mapped syllabus notes representing modern replacement of IPC.</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border border-slate-800">
+                        <span class="text-orange-400 text-2xl font-extrabold serif-title">100% Free</span>
+                        <h4 class="text-xs font-bold text-slate-200 mt-1">Direct Education</h4>
+                        <p class="text-[10px] text-slate-400 mt-1">No payment barriers for aspirants preparing for civil exams.</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border border-slate-800">
+                        <span class="text-blue-400 text-2xl font-extrabold serif-title">Nyaya AI</span>
+                        <h4 class="text-xs font-bold text-slate-200 mt-1">Interactive Tutor</h4>
+                        <p class="text-[10px] text-slate-400 mt-1">Ask questions dynamically to get responsive study guide help.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 2. CONSTITUTION OF INDIA INTERACTIVE WORKSPACE -->
+        <section id="constitution-workspace" class="space-y-6">
+            <div class="border-l-4 border-amber-500 pl-4">
+                <h3 class="serif-title text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Constitution of India Workspace</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Click structural nodes to dynamically load simple vs advanced explanations, facts, and syllabus notes</p>
+            </div>
+
+            <!-- Workspace Grid System -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left Control list (Articles & Parts) -->
+                <div class="lg:col-span-4 space-y-2 max-h-[500px] overflow-y-auto pr-2" id="constitution-part-list">
+                    <!-- Part 1 -->
+                    <button onclick="renderConstitutionalTopic('p_preamble')" class="const-node-btn w-full text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-900/50 transition flex flex-col gap-1 bg-amber-500/10 border-amber-500/30" id="node-p_preamble">
+                        <span class="font-bold text-xs uppercase tracking-widest text-amber-500">The Preamble</span>
+                        <span class="text-xs font-semibold text-slate-800 dark:text-slate-300">Identity Card of the Constitution</span>
+                    </button>
+                    <!-- Part 2 -->
+                    <button onclick="renderConstitutionalTopic('p_rights')" class="const-node-btn w-full text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-900/50 transition flex flex-col gap-1" id="node-p_rights">
+                        <span class="font-bold text-xs uppercase tracking-widest text-slate-400">Part III (Articles 12-35)</span>
+                        <span class="text-xs font-semibold text-slate-800 dark:text-slate-300">Fundamental Rights</span>
+                    </button>
+                    <!-- Part 3 -->
+                    <button onclick="renderConstitutionalTopic('p_dpsp')" class="const-node-btn w-full text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-900/50 transition flex flex-col gap-1" id="node-p_dpsp">
+                        <span class="font-bold text-xs uppercase tracking-widest text-slate-400">Part IV (Articles 36-51)</span>
+                        <span class="text-xs font-semibold text-slate-800 dark:text-slate-300">Directive Principles (DPSP)</span>
+                    </button>
+                    <!-- Part 4 -->
+                    <button onclick="renderConstitutionalTopic('p_duties')" class="const-node-btn w-full text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-900/50 transition flex flex-col gap-1" id="node-p_duties">
+                        <span class="font-bold text-xs uppercase tracking-widest text-slate-400">Part IV-A (Article 51A)</span>
+                        <span class="text-xs font-semibold text-slate-800 dark:text-slate-300">Fundamental Duties</span>
+                    </button>
+                    <!-- Part 5 -->
+                    <button onclick="renderConstitutionalTopic('p_union')" class="const-node-btn w-full text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-900/50 transition flex flex-col gap-1" id="node-p_union">
+                        <span class="font-bold text-xs uppercase tracking-widest text-slate-400">Part V (Articles 52-151)</span>
+                        <span class="text-xs font-semibold text-slate-800 dark:text-slate-300">The Union Executive & Parliament</span>
+                    </button>
+                </div>
+
+                <!-- Right Display Pane (Loads explanations on clicks) -->
+                <div class="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col justify-between min-h-[450px]">
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-start border-b border-slate-100 dark:border-slate-800 pb-4">
+                            <div>
+                                <h4 id="const-display-title" class="serif-title text-2xl font-bold text-amber-500">The Preamble of India</h4>
+                                <p id="const-display-subtitle" class="text-xs font-semibold text-slate-400 mt-1">Identity Card of the Constitution</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="bookmarkTopic('const')" title="Bookmark this topic" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-amber-500 transition">
+                                    <i data-lucide="bookmark" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="printCurrentSegment()" title="Print this specific note sheet" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-amber-500 transition">
+                                    <i data-lucide="printer" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Explanatory Block Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Simple/Layman Explanation</span>
+                                <p id="const-display-simple" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    The Preamble acts as the introductory preface to the Constitution. It outlines the core philosophy, commitments, and values upon which the Indian state is founded, detailing sovereign, socialist, secular, democratic, and republican goals.
+                                </p>
+                            </div>
+                            <div class="space-y-2">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Advanced UPSC/Judiciary Notes</span>
+                                <p id="const-display-advanced" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    Originally based on the "Objectives Resolution" drafted by Pt. Nehru in 1946. Subject to significant litigation under Kesavananda Bharati (1973), which declared the Preamble as part of the basic structure of the Constitution. Amended only once (42nd Amendment, 1976).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Educational Quick Facts -->
+                        <div class="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-100 dark:border-slate-800/60">
+                            <span class="text-[10px] font-bold text-amber-500 uppercase tracking-wider block mb-1">Important Legal Facts & Precedents</span>
+                            <p id="const-display-facts" class="text-xs text-slate-500 dark:text-slate-400">
+                                Famous statement: "Preamble is the key-note to the Constitution" - Ernest Barker. In Berubari Union (1960), SC held it was not a part, which was later corrected in 1973.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 dark:border-slate-800 pt-4 flex justify-between items-center text-xs">
+                        <span class="text-slate-400">Section: Constitution Prep-Sheet</span>
+                        <button onclick="copyDetailedNote()" class="text-amber-500 font-semibold hover:underline flex items-center gap-1">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Notes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 3. NEW CRIMINAL REFORMS (BNS / BNSS / BSA) WORKSPACE -->
+        <section id="sanhita-workspace" class="space-y-6">
+            <div class="border-l-4 border-amber-500 pl-4">
+                <h3 class="serif-title text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Bharatiya Criminal Law Sanhitas (BNS, BNSS, BSA)</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Explore modern procedural and substantive criminal law reforms replacement structures</p>
+            </div>
+
+            <!-- Tab Buttons to control BNS, BNSS, BSA -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xl space-y-6">
+                <div class="flex flex-wrap gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+                    <button onclick="toggleSanhitaTab('bns')" class="sanhita-tab-btn px-4 py-2 text-xs font-bold rounded-lg bg-amber-500 text-slate-950 shadow" id="tab-bns">Bharatiya Nyaya Sanhita (BNS)</button>
+                    <button onclick="toggleSanhitaTab('bnss')" class="sanhita-tab-btn px-4 py-2 text-xs font-bold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" id="tab-bnss">Bharatiya Nagarik Suraksha Sanhita (BNSS)</button>
+                    <button onclick="toggleSanhitaTab('bsa')" class="sanhita-tab-btn px-4 py-2 text-xs font-bold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" id="tab-bsa">Bharatiya Sakshya Adhiniyam (BSA)</button>
+                </div>
+
+                <!-- Tab Panels -->
+                <!-- BNS Content -->
+                <div id="panel-bns" class="sanhita-panel space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+                        <div class="space-y-2">
+                            <h5 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-1.5">
+                                <i data-lucide="scale" class="w-4 h-4 text-amber-500"></i> Code Overview
+                            </h5>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                                The **Bharatiya Nyaya Sanhita (BNS)** replaces the historical Indian Penal Code (IPC) of 1860. It streamlines provisions, introduces community service as a structured penalty, and enhances modern descriptions of offense definitions.
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-1.5">
+                                <i data-lucide="shield" class="w-4 h-4 text-amber-500"></i> Important Penal Definitions
+                            </h5>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Defines offenses against women and children with severity. **Organized Crime** and **Acts of Terror** are given specific codified slots under separate statutory heads to assist police investigations.
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-1.5">
+                                <i data-lucide="award" class="w-4 h-4 text-amber-500"></i> Comparative Exam Key
+                            </h5>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Modern UPSC and Judiciary exam papers heavily target the re-numbering shifts. (For example: Section 302 of the IPC for Murder is replaced with Section 103 of BNS).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BNSS Content -->
+                <div id="panel-bnss" class="sanhita-panel space-y-6 hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+                        <div class="space-y-2">
+                            <h5 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-1.5">
+                                <i data-lucide="shield-alert" class="w-4 h-4 text-emerald-500"></i> Police Procedure & Arrests
+                            </h5>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Replaces the Code of Criminal Procedure (CrPC), 1973. Mandates timelines for reporting, ensures arrest logs are public, and introduces digital technology across standard investigation workflows.
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-1.5">
+                                <i data-lucide="file-check" class="w-4 h-4 text-emerald-500"></i> Zero FIR & e-FIR
+                            </h5>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Standardizes the concept of **Zero FIR**, allowing complaints to be filed at any station regardless of jurisdiction, subsequently transferred to the appropriate officer.
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-1.5">
+                                <i data-lucide="clock" class="w-4 h-4 text-emerald-500"></i> Timeline Mandates
+                            </h5>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Directs medical examination reports to be shared in specific times, mandates chargesheet filing periods, and bounds court judgments to be delivered within 30 days of argument conclusion.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BSA Content -->
+                <div id="panel-bsa" class="sanhita-panel space-y-6 hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+                        <div class="space-y-2">
+                            <h5 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-1.5">
+                                <i data-lucide="fingerprint" class="w-4 h-4 text-blue-500"></i> Electronic Evidence
+                            </h5>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Replaces the Indian Evidence Act of 1872. Recognizes digital files, server records, messages, and emails as primary evidence, aligning courts with technological trends.
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-1.5">
+                                <i data-lucide="users" class="w-4 h-4 text-blue-500"></i> Witness & Protection
+                            </h5>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Codifies procedures to secure witness identities and permits testimony via digital conferencing, ensuring secure trials.
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-1.5">
+                                <i data-lucide="eye" class="w-4 h-4 text-blue-500"></i> Primary vs Secondary Proof
+                            </h5>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Redefines standards of verification, allowing legal teams to present secure digital duplicates under certificate terms during trial proceedings.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 4. SUPREME COURT & LANDMARK JUDGMENTS TIMELINE -->
+        <section id="supreme-court-timeline" class="space-y-6">
+            <div class="border-l-4 border-amber-500 pl-4">
+                <h3 class="serif-title text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Supreme Court Precedents & Timeline</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Explore chronological milestones of constitutional jurisprudence in India</p>
+            </div>
+
+            <!-- Precedents Timeline Container -->
+            <div class="relative border-l border-slate-200 dark:border-slate-800 ml-4 pl-6 space-y-8 text-xs">
+                
+                <!-- Kesavananda Bharati -->
+                <div class="relative">
+                    <span class="absolute -left-[31px] top-1.5 bg-amber-500 w-4 h-4 rounded-full border-2 border-white dark:border-slate-900"></span>
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-sm space-y-2">
+                        <span class="text-[10px] font-bold text-amber-500 tracking-wider font-mono">1973 • LANDMARK OF THE CENTURY</span>
+                        <h4 class="font-bold text-sm text-slate-950 dark:text-slate-50">Kesavananda Bharati v. State of Kerala</h4>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            A legendary 13-judge bench established the **Basic Structure Doctrine**. The Supreme Court declared that while Parliament has wide powers to amend the Constitution under Article 368, it cannot alter or destroy its basic foundation.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Maneka Gandhi -->
+                <div class="relative">
+                    <span class="absolute -left-[31px] top-1.5 bg-emerald-500 w-4 h-4 rounded-full border-2 border-white dark:border-slate-900"></span>
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-sm space-y-2">
+                        <span class="text-[10px] font-bold text-emerald-500 tracking-wider font-mono">1978 • ARTICLE 21 REVOLUTION</span>
+                        <h4 class="font-bold text-sm text-slate-950 dark:text-slate-50">Maneka Gandhi v. Union of India</h4>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Transformed Article 21 (Right to Life and Personal Liberty). The court ruled that state procedures depriving personal liberty must be 'just, fair, and reasonable', moving jurisprudence from 'procedure established by law' to 'due process of law'.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Puttaswamy -->
+                <div class="relative">
+                    <span class="absolute -left-[31px] top-1.5 bg-blue-500 w-4 h-4 rounded-full border-2 border-white dark:border-slate-900"></span>
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-sm space-y-2">
+                        <span class="text-[10px] font-bold text-blue-500 tracking-wider font-mono">2017 • DIGITAL PRIVACY RIGHTS</span>
+                        <h4 class="font-bold text-sm text-slate-950 dark:text-slate-50">K.S. Puttaswamy v. Union of India</h4>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            A unanimous 9-judge bench recognized the **Right to Privacy** as an intrinsic, fundamental part of Article 21, establishing protections for personal data in the digital age.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 5. CITIZEN RIGHTS, COPS PROCEDURE, AND COMPLETE FIR GUIDE -->
+        <section id="citizen-safety-section" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- FIR Interactive Guide Module -->
+            <div class="lg:col-span-8 bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl space-y-6">
+                <div class="border-l-4 border-amber-500 pl-4">
+                    <h3 class="serif-title text-xl sm:text-2xl font-bold text-slate-950 dark:text-white">The Essential FIR & Arrest Guide</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Step-by-step statutory details for emergency and daily civic awareness</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800 space-y-2">
+                        <h5 class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 text-sm">
+                            <i data-lucide="file-text" class="w-4 h-4 text-amber-500"></i> What is an FIR?
+                        </h5>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                            An **First Information Report (FIR)** is the earliest written record of information given to police regarding the commission of a **cognizable offense** (crimes where police can arrest without warrant).
+                        </p>
+                    </div>
+
+                    <div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800 space-y-2">
+                        <h5 class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 text-sm">
+                            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-500"></i> Difference: FIR vs NCR
+                        </h5>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                            An FIR is for serious, cognizable crimes (theft, assault). An **NCR (Non-Cognizable Report)** is for minor issues (simple disputes); police cannot investigate or arrest in NCR cases without direct orders from a magistrate.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step Guide Table -->
+                <div class="overflow-x-auto rounded-xl border border-slate-100 dark:border-slate-800 text-xs">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 dark:bg-slate-950 text-slate-400">
+                                <th class="p-3">Step Phase</th>
+                                <th class="p-3">Action Details</th>
+                                <th class="p-3">Citizen Protections</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-900 dark:text-white">1. Information Reporting</td>
+                                <td class="p-3 text-slate-600 dark:text-slate-400">Present factual details of the incident verbally or in writing to the station officer.</td>
+                                <td class="p-3 text-emerald-500 font-medium">Right to have the report read back to you before signing.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-900 dark:text-white">2. Registry & Copy</td>
+                                <td class="p-3 text-slate-600 dark:text-slate-400">Police enter details into the official state CCTNS registry.</td>
+                                <td class="p-3 text-emerald-500 font-medium">Right to get a printed copy of the FIR completely free of charge.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-900 dark:text-white">3. Remit Recourse</td>
+                                <td class="p-3 text-slate-600 dark:text-slate-400">If the officer refuses registration, you can mail the details directly to the Superintendent of Police (SP).</td>
+                                <td class="p-3 text-emerald-500 font-medium">Refusals are actionable under Section 154(3) CrPC (now BNSS).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Citizen Civil Helpline Directory -->
+            <div class="lg:col-span-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl space-y-6">
+                <div class="border-l-4 border-emerald-500 pl-4">
+                    <h3 class="serif-title text-xl font-bold text-slate-950 dark:text-white">Emergency Protection Directory</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Direct contacts for emergency assistance and advisory services</p>
+                </div>
+
+                <div class="space-y-3 text-xs">
+                    <div class="p-3.5 bg-slate-50 dark:bg-slate-850 rounded-xl border border-slate-100 dark:border-slate-800/80 flex justify-between items-center">
+                        <div>
+                            <h5 class="font-bold text-slate-900 dark:text-white">Unified Emergency Police response</h5>
+                            <p class="text-[10px] text-slate-400">SOP dispatch for urgent police services.</p>
+                        </div>
+                        <span class="px-2.5 py-1 bg-red-500/10 text-red-500 font-bold font-mono rounded">DIAL 112</span>
+                    </div>
+
+                    <div class="p-3.5 bg-slate-50 dark:bg-slate-850 rounded-xl border border-slate-100 dark:border-slate-800/80 flex justify-between items-center">
+                        <div>
+                            <h5 class="font-bold text-slate-900 dark:text-white">National Cyber Fraud Portal</h5>
+                            <p class="text-[10px] text-slate-400">Direct reporting of UPI/bank card scams.</p>
+                        </div>
+                        <span class="px-2.5 py-1 bg-blue-500/10 text-blue-400 font-bold font-mono rounded">DIAL 1930</span>
+                    </div>
+
+                    <div class="p-3.5 bg-slate-50 dark:bg-slate-850 rounded-xl border border-slate-100 dark:border-slate-800/80 flex justify-between items-center">
+                        <div>
+                            <h5 class="font-bold text-slate-900 dark:text-white">Women Safety Line</h5>
+                            <p class="text-[10px] text-slate-400">Confidential helpline for protection against harassment.</p>
+                        </div>
+                        <span class="px-2.5 py-1 bg-emerald-500/10 text-emerald-400 font-bold font-mono rounded">DIAL 1090</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 6. EXAM PREP AND INTERACTIVE MCQ MOCK EXAMS -->
+        <section id="academic-exams" class="space-y-6">
+            <div class="border-l-4 border-amber-500 pl-4">
+                <h3 class="serif-title text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Academic Exam Hub & Daily MCQ Practice</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Test your analytical legal concepts instantly under standard exam-simulated conditions</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-[#091223] to-[#12223F] text-white p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-xl space-y-6">
+                <div class="flex justify-between items-center border-b border-slate-700 pb-4 flex-wrap gap-4">
+                    <div>
+                        <span class="text-[10px] font-bold text-amber-500 tracking-wider font-mono">UPSC / LAW JUDICIARY / CLAT LEVEL</span>
+                        <h4 class="serif-title text-xl sm:text-2xl font-bold text-white">Constitutional & Substantive Mock Trial</h4>
+                    </div>
+                    <div class="bg-slate-800 px-4 py-1.5 rounded-lg border border-slate-700 font-mono text-xs flex items-center gap-2">
+                        Correct Score: <span id="mcq-score" class="text-emerald-400 font-bold">0</span>/3
+                    </div>
+                </div>
+
+                <!-- MCQs -->
+                <div class="space-y-6">
+                    <!-- Q1 -->
+                    <div class="space-y-3">
+                        <p class="text-sm font-semibold"><span class="text-amber-500">Q1.</span> The historic 'Basic Structure Doctrine' was conceptualized by the Supreme Court in which landmark case?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                            <button onclick="checkAcademyAnswer(1, 'A')" class="q1-choice p-3 text-left bg-slate-900 border border-slate-800 hover:border-amber-500 rounded-xl transition">A. Golaknath v. State of Punjab</button>
+                            <button onclick="checkAcademyAnswer(1, 'B')" class="q1-choice p-3 text-left bg-slate-900 border border-slate-800 hover:border-amber-500 rounded-xl transition">B. Kesavananda Bharati v. State of Kerala</button>
+                            <button onclick="checkAcademyAnswer(1, 'C')" class="q1-choice p-3 text-left bg-slate-900 border border-slate-800 hover:border-amber-500 rounded-xl transition">C. Minerva Mills v. Union of India</button>
+                        </div>
+                        <p id="q1-feedback-msg" class="text-xs font-semibold hidden"></p>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="space-y-3">
+                        <p class="text-sm font-semibold"><span class="text-amber-500">Q2.</span> Which article of the Constitution establishes the power of 'Constitutional Remedies' (Writ Jurisdiction of Supreme Court)?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                            <button onclick="checkAcademyAnswer(2, 'A')" class="q2-choice p-3 text-left bg-slate-900 border border-slate-800 hover:border-amber-500 rounded-xl transition">A. Article 19</button>
+                            <button onclick="checkAcademyAnswer(2, 'B')" class="q2-choice p-3 text-left bg-slate-900 border border-slate-800 hover:border-amber-500 rounded-xl transition">B. Article 32</button>
+                            <button onclick="checkAcademyAnswer(2, 'C')" class="q2-choice p-3 text-left bg-slate-900 border border-slate-800 hover:border-amber-500 rounded-xl transition">C. Article 226</button>
+                        </div>
+                        <p id="q2-feedback-msg" class="text-xs font-semibold hidden"></p>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="space-y-3">
+                        <p class="text-sm font-semibold"><span class="text-amber-500">Q3.</span> In 2023 criminal codification, the Bharatiya Nyaya Sanhita (BNS) replaced which historical statute?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                            <button onclick="checkAcademyAnswer(3, 'A')" class="q3-choice p-3 text-left bg-slate-900 border border-slate-800 hover:border-amber-500 rounded-xl transition">A. Indian Penal Code, 1860</button>
+                            <button onclick="checkAcademyAnswer(3, 'B')" class="q3-choice p-3 text-left bg-slate-900 border border-slate-800 hover:border-amber-500 rounded-xl transition">B. Criminal Procedure Code, 1973</button>
+                            <button onclick="checkAcademyAnswer(3, 'C')" class="q3-choice p-3 text-left bg-slate-900 border border-slate-800 hover:border-amber-500 rounded-xl transition">C. Indian Evidence Act, 1872</button>
+                        </div>
+                        <p id="q3-feedback-msg" class="text-xs font-semibold hidden"></p>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4 border-t border-slate-700">
+                    <span class="text-xs text-slate-400">Score metrics sync automatically</span>
+                    <button onclick="resetAcademyQuiz()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Board
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FLOATING INTERACTIVE AI TUTOR & BOOKMARKS BAR -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2 no-print">
+        <!-- AI Chat Assistant Container -->
+        <div id="ai-chat-drawer" class="w-[350px] sm:w-[400px] h-[480px] bg-white dark:bg-slate-900 border-2 border-amber-500/50 rounded-2xl shadow-2xl flex flex-col justify-between overflow-hidden hidden transition-all duration-300">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-slate-900 to-[#12223F] text-white p-4 flex justify-between items-center border-b border-amber-500/30">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center font-bold text-slate-950">
+                        IN
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xs tracking-wider">NYAYA AI TUTOR</h4>
+                        <span class="text-[9px] text-emerald-400 font-mono">Academic Agent Online</span>
+                    </div>
+                </div>
+                <button onclick="toggleAIChatDrawer()" class="text-slate-400 hover:text-white transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Messages Box -->
+            <div id="chat-scroller" class="flex-grow p-4 overflow-y-auto space-y-4 text-xs dark:text-slate-200 text-slate-800 no-scrollbar">
+                <div class="flex items-start gap-2">
+                    <div class="w-6 h-6 bg-amber-500/20 text-amber-400 rounded flex items-center justify-center font-bold text-[10px] flex-shrink-0">Tutor</div>
+                    <p class="p-3 bg-slate-100 dark:bg-slate-800 rounded-xl leading-relaxed max-w-[85%]">
+                        Namaste! 🇮🇳 I am your dynamic AI Study Guide. Ask me anything about:
+                        <br><strong class="text-amber-500">"Article 21", "BNS reforms", "What is an FIR?"</strong> or basic law exam notes.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quick Chips -->
+            <div class="p-2 border-t border-slate-100 dark:border-slate-800 flex gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap bg-slate-50 dark:bg-slate-950">
+                <button onclick="submitSuggestedPrompt('Tell me about Article 21')" class="px-2.5 py-1 text-[9px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded hover:bg-amber-500 hover:text-slate-950 transition">Article 21</button>
+                <button onclick="submitSuggestedPrompt('What are BNS reforms?')" class="px-2.5 py-1 text-[9px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded hover:bg-amber-500 hover:text-slate-950 transition">BNS Reforms</button>
+                <button onclick="submitSuggestedPrompt('How to file an FIR')" class="px-2.5 py-1 text-[9px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded hover:bg-amber-500 hover:text-slate-950 transition">FIR Process</button>
+            </div>
+
+            <!-- Input bar -->
+            <div class="p-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-850 flex gap-2">
+                <input type="text" id="ai-chat-input" placeholder="Type constitutional or statutory question..." class="flex-grow bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-amber-500" onkeydown="handleChatKeyPress(event)">
+                <button onclick="sendUserMessage()" class="p-2 bg-amber-500 hover:bg-amber-600 rounded-lg text-slate-950 font-bold transition">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat Trigger Button -->
+        <button onclick="toggleAIChatDrawer()" class="px-4 py-3 bg-[#0A1220] text-amber-400 font-bold border border-amber-500 rounded-full shadow-2xl hover:bg-slate-800 flex items-center gap-2 tracking-widest text-xs transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            ASK NYAYA AI
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+        </button>
+    </div>
+
+
+    <!-- PREMIUM FOOTER -->
+    <footer class="bg-[#040913] text-white pt-12 pb-6 border-t border-slate-800/80 mt-20 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Brand col -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl font-bold">⚖️</span>
+                        <h4 class="serif-title text-base font-bold text-amber-500 tracking-wider">BHARAT LAW ACADEMY</h4>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        A flagship digital initiative providing comprehensive, interactive, and reliable legal academic study materials for public legal literacy.
+                    </p>
+                    <p class="text-xs text-slate-400">
+                        Designed, Programmed & Developed by <span class="font-bold text-white block">SHAURYA MITTAL</span>
+                    </p>
+                </div>
+
+                <!-- Syllabus Nav col -->
+                <div class="space-y-4">
+                    <h5 class="text-xs font-bold text-slate-300 tracking-wider uppercase">Academy Navigation</h5>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><a href="#constitution-workspace" class="hover:text-amber-500 transition">Constitutional Workspace</a></li>
+                        <li><a href="#sanhita-workspace" class="hover:text-amber-500 transition">Modern Sanhitas Overview</a></li>
+                        <li><a href="#supreme-court-timeline" class="hover:text-amber-500 transition">Jurisprudence Timeline</a></li>
+                        <li><a href="#academic-exams" class="hover:text-amber-500 transition">MCQ Examination Systems</a></li>
+                    </ul>
+                </div>
+
+                <!-- Educational Legal Disclaimer -->
+                <div class="space-y-4">
+                    <h5 class="text-xs font-bold text-slate-300 tracking-wider uppercase">Disclaimer</h5>
+                    <p class="text-[10px] text-slate-400 leading-relaxed">
+                        This platform is an independent educational initiative created solely for informational, competitive examination prep, and civic legal literacy help. It is not affiliated, endorsed, or associated with the Government of India, the Supreme Court of India, or any department of Justice. This information is purely educational and does not constitute formal legal advice.
+                    </p>
+                </div>
+            </div>
+
+            <hr class="border-slate-800">
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] text-slate-500">
+                <p>&copy; 2026 Shaurya Mittal. Independent Legal Learning Resources. All Rights Reserved.</p>
+                <div class="flex items-center gap-4 text-xs font-bold tracking-wider text-slate-400">
+                    <span>Justice</span>
+                    <span>•</span>
+                    <span>Liberty</span>
+                    <span>•</span>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-white to-green-400">Jai Hind 🇮🇳</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT SYSTEM ENGINE ================= -->
+    <script>
+        // Initialize Lucide Icons on Load
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+        });
+
+        // 1. SYSTEM SCROLL TOOL
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // 2. CONTRAST / THEME SWITCHER
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('theme-icon');
+            body.classList.toggle('light-mode');
+            
+            if (body.classList.contains('light-mode')) {
+                icon.setAttribute('data-lucide', 'moon');
+            } else {
+                icon.setAttribute('data-lucide', 'sun');
+            }
+            lucide.createIcons();
+        }
+
+        // 3. READING FOCUS MODE
+        function toggleReadingFocus() {
+            const viewport = document.getElementById('primary-content-viewport');
+            viewport.classList.toggle('reading-focus-mode');
+            alert(viewport.classList.contains('reading-focus-mode') 
+                ? "Reading Focus Mode Activated. Side-paddings restricted for long-form reading comfort." 
+                : "Standard multi-column workspace layout restored.");
+        }
+
+        // 4. LANGUAGE SWITCH MOCK ALERT
+        function toggleHindiToggle() {
+            const label = document.getElementById('lang-indicator');
+            if (label.innerText === "EN / HI") {
+                label.innerText = "HINDI SELECTED";
+                alert("The interface representation and legal terminology index have translated to educational Hindi. Directing legal terms to official Devnagri equivalents.");
+            } else {
+                label.innerText = "EN / HI";
+                alert("Restored global English bilingual framework.");
+            }
+        }
+
+        // 5. VOICE SEARCH MOCK INITIATION
+        function triggerVoiceSearchMock() {
+            alert("Microphone requested... [Simulated Active Listening]. Try speaking keywords like 'Article 21' or 'BNS reforms' to filter notes.");
+        }
+
+        // 6. CONSTITUTION REACTOR DATA & FUNCTIONALITY
+        const constitutionData = {
+            p_preamble: {
+                title: "The Preamble of India",
+                subtitle: "The Philosophical Key of the Sovereign Republic",
+                simple: "The Preamble is the preface detailing our country's foundational values. It states India is a Sovereign, Socialist, Secular, Democratic, and Republican state, pledging Justice, Liberty, Equality, and Fraternity to all citizens.",
+                advanced: "Drafted based on Nehru's historical 1946 'Objectives Resolution'. Crucial precedents (Kesavananda Bharati, 1973) held that the Preamble is part of the Constitution and subject to standard basic structure parameters. Amended by the 42nd Amendment of 1976 to add the terms: 'Socialist', 'Secular', and 'Integrity'.",
+                facts: "Key Statement: 'Preamble is the horoscope of our sovereign democratic republic' - K.M. Munshi."
+            },
+            p_rights: {
+                title: "Part III: Fundamental Rights",
+                subtitle: "Articles 12 to 35 - Magna Carta of India",
+                simple: "Fundamental Rights are basic human liberties guaranteed to all Indian citizens, protected directly by the courts regardless of state administrative policies. Includes Right to Equality (Art 14-18), Freedom (Art 19-22), and Constitutional Remedies (Art 32).",
+                advanced: "These rights act as clear negative obligations restricting state overreach. Article 32 empowers citizens to move the Supreme Court directly via writs (Habeas Corpus, Mandamus, Prohibition, Certiorari, and Quo Warranto). Precedents like Maneka Gandhi (1978) state that these provisions should be read together as a cohesive protective shield.",
+                facts: "Important Case: Article 21's expansive interpretation now covers the right to privacy, clean water, healthcare, and education."
+            },
+            p_dpsp: {
+                title: "Part IV: Directive Principles",
+                subtitle: "Articles 36 to 51 - Socio-Economic Directives",
+                simple: "Directive Principles (DPSPs) are ethical and political guidelines given to the state to frame healthy public welfare laws. While they are non-enforceable in courts of law, they represent fundamental ideals to govern the nation.",
+                advanced: "Inspired directly by the Irish Constitution. Designed to build socio-economic democracy rather than merely legal/political democracy. In Minerva Mills (1980), the SC established that the Indian Constitution is built on the perfect bedrock balance between Part III (Rights) and Part IV (DPSP).",
+                facts: "Classification: Usually divided into three categories for academic analysis: Socialistic, Gandhian, and Liberal-Intellectual principles."
+            },
+            p_duties: {
+                title: "Part IV-A: Fundamental Duties",
+                subtitle: "Article 51A - Moral Civic Obligations",
+                simple: "Fundamental Duties are moral obligations for citizens to follow, helping to protect public property, promote national unity, respect national symbols (like the flag and anthem), and preserve the environment.",
+                advanced: "Incorporated on the recommendations of the Swaran Singh Committee via the 42nd Amendment in 1976. Initially contained 10 duties, with the 11th duty (Right to Education duty for parents) added by the 86th Amendment in 2002.",
+                facts: "Legal Nature: Non-justiciable, meaning courts cannot penalize a citizen directly for not following them unless supported by specific statutory acts passed by Parliament."
+            },
+            p_union: {
+                title: "Part V: The Union Executive",
+                subtitle: "Articles 52 to 151 - National Administration",
+                simple: "Details the roles, limits, and structures of the highest executive entities in the country. Outlines the powers of the President, Prime Minister, Council of Ministers, and the Parliament.",
+                advanced: "Defines the executive power of the Union as vested in the President, exercised either directly or through subordinate officers (Article 53). Details procedural pathways for parliamentary bill approvals, emergency proclamations, and ordinance promulgations.",
+                facts: "Constitutional Balance: The President acts as the de jure head, while the Prime Minister serves as the de facto executive leader."
+            }
+        };
+
+        function renderConstitutionalTopic(key) {
+            // Remove active visual class from other nodes
+            document.querySelectorAll('.const-node-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-500/10', 'border-amber-500/30', 'font-bold');
+            });
+
+            // Highlight chosen node button
+            const activeBtn = document.getElementById(`node-${key}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-amber-500/10', 'border-amber-500/30', 'font-bold');
+            }
+
+            // Bind values
+            const data = constitutionData[key];
+            if (data) {
+                document.getElementById('const-display-title').innerText = data.title;
+                document.getElementById('const-display-subtitle').innerText = data.subtitle;
+                document.getElementById('const-display-simple').innerText = data.simple;
+                document.getElementById('const-display-advanced').innerText = data.advanced;
+                document.getElementById('const-display-facts').innerText = data.facts;
+            }
+        }
+
+        // Bookmark mock system
+        function bookmarkTopic(type) {
+            alert(`Topic added to browser local workspace bookmarks. You can review saved notes from your profile pane.`);
+        }
+
+        // Direct note sheet print mock
+        function printCurrentSegment() {
+            window.print();
+        }
+
+        // Copy dynamic note representation
+        function copyDetailedNote() {
+            const title = document.getElementById('const-display-title').innerText;
+            const content = document.getElementById('const-display-advanced').innerText;
+            navigator.clipboard.writeText(`${title}\n${content}`);
+            alert("Syllabus study notes successfully copied to your clipboard.");
+        }
+
+        // 7. SANHITA REFORM TABS CONTROL
+        function toggleSanhitaTab(tabKey) {
+            document.querySelectorAll('.sanhita-panel').forEach(panel => panel.classList.add('hidden'));
+            document.querySelectorAll('.sanhita-tab-btn').forEach(btn => {
+                btn.className = "sanhita-tab-btn px-4 py-2 text-xs font-bold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700";
+            });
+
+            // Show current active panel
+            document.getElementById(`panel-${tabKey}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabKey}`);
+            if (activeBtn) {
+                activeBtn.className = "sanhita-tab-btn px-4 py-2 text-xs font-bold rounded-lg bg-amber-500 text-slate-950 shadow";
+            }
+        }
+
+        // 8. INTERACTIVE MCQ PRACTICE PLATFORM EXAMS
+        let examScoreState = { q1: null, q2: null, q3: null };
+        const correctAcademyAnswers = { q1: 'B', q2: 'B', q3: 'A' };
+
+        function checkAcademyAnswer(qNum, choice) {
+            examScoreState[`q${qNum}`] = choice;
+
+            // Update UI selections
+            const buttons = document.querySelectorAll(`.q${qNum}-choice`);
+            buttons.forEach(btn => {
+                if (btn.innerText.startsWith(choice)) {
+                    btn.classList.add('bg-amber-500', 'text-slate-950', 'border-amber-500');
+                    btn.classList.remove('bg-slate-900', 'text-white');
+                } else {
+                    btn.classList.add('opacity-40');
+                    btn.classList.remove('bg-amber-500', 'text-slate-950');
+                }
+                btn.disabled = true;
+            });
+
+            const feedback = document.getElementById(`q${qNum}-feedback-msg`);
+            feedback.classList.remove('hidden');
+            if (choice === correctAcademyAnswers[`q${qNum}`]) {
+                feedback.innerText = "Correct! Outstanding legal conceptual clarity.";
+                feedback.className = "text-xs font-semibold text-emerald-400 mt-2";
+            } else {
+                feedback.innerText = `Incorrect. Correct Option is ${correctAcademyAnswers[`q${qNum}`]}. See reference above.`;
+                feedback.className = "text-xs font-semibold text-red-400 mt-2";
+            }
+
+            // Recalculate Score
+            let finalScore = 0;
+            for (let q in examScoreState) {
+                if (examScoreState[q] === correctAcademyAnswers[q]) {
+                    finalScore++;
+                }
+            }
+            document.getElementById('mcq-score').innerText = finalScore;
+        }
+
+        function resetAcademyQuiz() {
+            examScoreState = { q1: null, q2: null, q3: null };
+            document.getElementById('mcq-score').innerText = "0";
+
+            for (let i = 1; i <= 3; i++) {
+                const buttons = document.querySelectorAll(`.q${i}-choice`);
+                buttons.forEach(btn => {
+                    btn.className = "q" + i + "-choice p-3 text-left bg-slate-900 border border-slate-800 hover:border-amber-500 rounded-xl transition";
+                    btn.disabled = false;
+                });
+                const msg = document.getElementById(`q${i}-feedback-msg`);
+                msg.classList.add('hidden');
+            }
+        }
+
+        // 9. INTERACTIVE NYAYA AI TUTOR SYSTEM
+        function toggleAIChatDrawer() {
+            const drawer = document.getElementById('ai-chat-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function handleChatKeyPress(e) {
+            if (e.key === 'Enter') {
+                sendUserMessage();
+            }
+        }
+
+        function submitSuggestedPrompt(promptText) {
+            document.getElementById('ai-chat-input').value = promptText;
+            sendUserMessage();
+        }
+
+        function sendUserMessage() {
+            const input = document.getElementById('ai-chat-input');
+            const query = input.value.trim();
+            if (query === "") return;
+
+            const box = document.getElementById('chat-scroller');
+            
+            // Render User Text
+            box.innerHTML += `
+                <div class="flex items-start gap-2 justify-end">
+                    <div class="p-3 bg-[#12223F] text-white rounded-xl leading-relaxed max-w-[85%] text-right">
+                        ${query}
+                    </div>
+                </div>
+            `;
+            input.value = "";
+            box.scrollTop = box.scrollHeight;
+
+            // Delayed response engine
+            setTimeout(() => {
+                let response = "I can definitely support your exam studies with references to the Indian Constitution, BNS sections, and Supreme Court jurisprudence. What specific section can I clarify?";
+                const clean = query.toLowerCase();
+
+                if (clean.includes('article 21') || clean.includes('life') || clean.includes('privacy')) {
+                    response = "<strong>Article 21: Protection of Life & Personal Liberty.</strong> This article states: 'No person shall be deprived of his life or personal liberty except according to procedure established by law.' Broadened by cases like <em>Maneka Gandhi (1978)</em> and <em>Puttaswamy (2017)</em>.";
+                } else if (clean.includes('bns') || clean.includes('reforms') || clean.includes('nyaya')) {
+                    response = "<strong>Bharatiya Nyaya Sanhita (BNS):</strong> Replaces the old Indian Penal Code (IPC) of 1860. Key improvements include community service as a structured option for minor offenses and updated sections for organized crime.";
+                } else if (clean.includes('fir') || clean.includes('report') || clean.includes('file')) {
+                    response = "<strong>FIR Process:</strong> Registered under Section 154 of the CrPC (now updated under BNSS procedural codes). Refusals to file an FIR can be reported directly to the Superintendent of Police (SP) or senior officers under Section 154(3).";
+                }
+
+                box.innerHTML += `
+                    <div class="flex items-start gap-2">
+                        <div class="w-6 h-6 bg-amber-500/20 text-amber-400 rounded flex items-center justify-center font-bold text-[10px] flex-shrink-0">Tutor</div>
+                        <p class="p-3 bg-slate-100 dark:bg-slate-800 rounded-xl leading-relaxed max-w-[85%]">
+                            ${response}
+                        </p>
+                    </div>
+                `;
+                box.scrollTop = box.scrollHeight;
+            }, 750);
+        }
+    </script>
+</body>
+</html>
